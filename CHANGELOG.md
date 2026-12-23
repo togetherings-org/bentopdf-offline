@@ -11,4 +11,5 @@ The first build: BentoPDF 2.8.12 for Faya Spot, at `/bentopdf/` (togetherings-or
 - Works on phones with Android 8 and 9, where BentoPDF 2.8.12 can't open PDFs.
 - Copy buttons and the workflow builder's protect, repair, linearize, and overlay steps work without HTTPS.
 - A page with the source code and licenses, to download from the box.
+- An icon for this repository: BentoPDF's own logo, unchanged, on a rounded square.
 - A test of the main tools on an emulated phone with little memory and Android 8.1, run by hand.

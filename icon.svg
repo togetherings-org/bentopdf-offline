@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BentoPDF">
+  <!-- BentoPDF's own logo, unchanged (public/images/favicon.svg in github.com/alam00000/bentopdf, AGPL-3.0), on a
+       rounded square of its background colour in place of the circle. -->
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#111827" stroke="#6366f1" stroke-width="2"/>
+  <g transform="translate(19.68 8) scale(.2892)">
+    <path d="M56.7848 80.9116L0 25.6211L24.8434 1.43151C26.8037 -0.47717 29.9814 -0.47717 31.9414 1.43151L85.177 53.2662L56.7848 80.9116Z" fill="#A5B4FC"/>
+    <path d="M-1.30805e-05 80.7335L21.2939 101.467L42.5878 80.7335L21.2939 60L-1.30805e-05 80.7335Z" fill="#E0E7FF"/>
+    <path d="M56.7848 83L81.6279 107.19C83.5881 109.098 83.5881 112.192 81.6279 114.101L28.3925 165.936L0 138.29L56.7848 83Z" fill="#6366F1"/>
+  </g>
+</svg>

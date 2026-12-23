@@ -1,4 +1,4 @@
-# BentoPDF offline
+# <img src="icon.svg" alt="" width="32" height="32"> BentoPDF offline
 
 A build of [BentoPDF](https://github.com/alam00000/bentopdf) that works with no internet and without HTTPS, for
 [Faya Spot](https://github.com/togetherings-org/faya-spot) and other servers on a local network. People merge, split,
@@ -111,3 +111,6 @@ python3 tests/phone.py dist/bentopdf-offline-box-*/ --computer /path/to/chrome
 
 [AGPL-3.0](LICENSE), like BentoPDF. The parts that BentoPDF loads have licenses of their own, listed in `extras.json`
 and on the build's Source code and licenses page.
+
+The icon is BentoPDF's logo, by alam00000 and contributors, under the same license. The logo is unchanged: we only put it on a
+rounded square in place of its circle.
