@@ -7,6 +7,10 @@ name: Phone
 
 on:
   workflow_dispatch:
+    inputs:
+      tools:
+        description: "Only these tools, with commas between, such as: Merge, PDF to Word. Empty for all"
+        default: ""
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -91,10 +95,12 @@ jobs:
       - name: Start the phone
         run: tests/start_phone.sh "$IMAGE" ChromePublic.apk ${{ matrix.memory }}
       - name: Try the tools
+        env:
+          TOOLS: ${{ inputs.tools }}
         run: >-
           python tests/phone.py dist/bentopdf-offline-box-*/
           ${{ matrix.size == 'scans' && '--size scan-1 --size scan-5' || format('--size {0}', matrix.size) }}
-          --slow ${{ matrix.slow }} --limit ${{ matrix.limit }}
+          --tools "$TOOLS" --slow ${{ matrix.slow }} --limit ${{ matrix.limit }}
           --results results/${{ matrix.size }}-${{ matrix.memory }}-${{ matrix.slow }}.json
       - uses: actions/upload-artifact@v7
         if: always()

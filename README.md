@@ -16,6 +16,9 @@ computers may come later, from this repository too.
 - **Nothing comes from the internet.** BentoPDF normally loads some of its tools while people use them. Here they're part
   of the build: PyMuPDF, Ghostscript, CoherentPDF, Tesseract for reading scans, and the fonts.
 - **Older phones can open PDFs.** Android 8 and 9 stop at Chrome 138, which lacks something BentoPDF's PDF reader needs.
+- **Pictures become a PDF on phones with 1 GB of memory.** Images to PDF and JPG to PDF no longer load PyMuPDF, which
+  takes over 500 MB, unless a picture is of a type the browser can't read, such as TIFF, JP2, or PSD.
+- **19 tools say on phones that they need 2 GB of memory,** such as PDF to Word. They always load PyMuPDF.
 - **It works on plain HTTP.** Browsers turn some things off without HTTPS. We fill in what copying and the workflow
   builder need, and turn off the tools that can't work:
   - Office files to PDF (Word, Excel, PowerPoint, OpenDocument, RTF, Publisher, Visio, Pages, WordPerfect, and Works)
@@ -85,10 +88,11 @@ trying it on a real box, and on a real phone with little memory.
 
 ### On a phone with little memory
 
-The **Phone** workflow tries 14 tools on an emulated phone like a Tecno Pop 3, with 1 GB of memory, Android 8.1, and
+The **Phone** workflow tries 16 tools on an emulated phone like a Tecno Pop 3, with 1 GB of memory, Android 8.1, and
 Chromium 138, and some of them again with 2 GB. Each tool gets 3 pages of text, 50 pages (about 5 MB), and 12 photos
-(about 22 MB), or scans of 1 and 5 pages. To run it, go to **Actions**, then **Phone**, then **Run workflow**. It takes
-about 20 minutes, and the table is on the run's page.
+(about 22 MB), or scans of 1 and 5 pages. To run it, go to **Actions**, then **Phone**, then **Run workflow**, and
+name some of the tools there if you don't need all of them. All of them take about 30 minutes. The table is on the run's
+page.
 
 It installs Google's Android emulator on GitHub's computer, which accepts the
 [Android SDK license](https://developer.android.com/studio/terms). It shows which tools run out of memory, not how fast
