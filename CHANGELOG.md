@@ -14,4 +14,5 @@ The first build: BentoPDF 2.8.12 for Faya Spot, at `/bentopdf/` (togetherings-or
   read.
 - On phones, the 19 tools that always load PyMuPDF say that they need 2 GB of memory.
 - A page with the source code and licenses, to download from the box.
+- An icon for this repository: BentoPDF's own logo, unchanged, on a rounded square.
 - A test of the main tools on an emulated phone with little memory and Android 8.1, run by hand.
