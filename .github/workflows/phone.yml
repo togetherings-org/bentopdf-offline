@@ -1,0 +1,125 @@
+# Tries the main tools on an emulated phone like a Tecno Pop 3: 1 GB of memory, Android 8.1, and Chrome 138, the last for
+# Android 8 and 9. Then some of them with 2 GB. It's slow, so it runs only by hand: Actions, Phone, Run workflow. The
+# table is on the run's page.
+#
+# Running it installs Google's Android emulator on GitHub's computer, which accepts the Android SDK license.
+name: Phone
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The first Chromium 138, from Chromium's own builds. It's the only kind for Android that runs on an x86 emulator.
+  CHROMIUM: https://storage.googleapis.com/chromium-browser-snapshots/AndroidDesktop_x64/1465706/chrome-android-desktop.zip
+  CHROMIUM_SHA256: 9dd0317de18ede98836f735c150f8d547a5ca93963a62f307548b71f5302c790
+  IMAGE: system-images;android-27;default;x86_64
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build BentoPDF for the box
+        run: python tools/build.py box
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: dist/*.tar.xz
+          compression-level: 0
+          retention-days: 1
+
+  phone:
+    name: ${{ matrix.size }}, ${{ matrix.memory }} MB${{ matrix.slow > 1 && ', slowed down' || '' }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {size: small, memory: 1024, slow: 1, limit: 240}
+          - {size: medium, memory: 1024, slow: 1, limit: 240}
+          - {size: large, memory: 1024, slow: 1, limit: 240}
+          - {size: scans, memory: 1024, slow: 1, limit: 480}
+          # 6 is what Chrome's developer tools call a low-tier phone. It slows down the page, but not its workers.
+          - {size: small, memory: 1024, slow: 6, limit: 480}
+          - {size: medium, memory: 1024, slow: 6, limit: 480}
+          # What a phone with a little more memory can do.
+          - {size: small, memory: 2048, slow: 1, limit: 240}
+          - {size: large, memory: 2048, slow: 1, limit: 240}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: dist
+      - name: Unpack the build
+        run: tar -xf dist/*.tar.xz -C dist
+      - name: Install nginx and the Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends nginx-light
+          pip install --quiet websocket-client "pypdf[crypto]" pillow
+      - name: Get Chromium 138 for Android
+        run: |
+          curl -fsSL --retry 3 -o chromium.zip "$CHROMIUM"
+          echo "$CHROMIUM_SHA256  chromium.zip" | sha256sum -c -
+          unzip -q -j chromium.zip '*/ChromePublic.apk'
+          rm chromium.zip
+      - name: Install the Android emulator (accepts the Android SDK license)
+        run: |
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator platform-tools "$IMAGE" \
+            > sdk.log 2>&1 || { tail -50 sdk.log; exit 1; }
+      - name: Start the phone
+        run: tests/start_phone.sh "$IMAGE" ChromePublic.apk ${{ matrix.memory }}
+      - name: Try the tools
+        run: >-
+          python tests/phone.py dist/bentopdf-offline-box-*/
+          ${{ matrix.size == 'scans' && '--size scan-1 --size scan-5' || format('--size {0}', matrix.size) }}
+          --slow ${{ matrix.slow }} --limit ${{ matrix.limit }}
+          --results results/${{ matrix.size }}-${{ matrix.memory }}-${{ matrix.slow }}.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.size }}-${{ matrix.memory }}-${{ matrix.slow }}
+          path: |
+            results
+            emulator.log
+          if-no-files-found: ignore
+
+  sum-up:
+    name: Table of results
+    if: ${{ !cancelled() }}
+    needs: phone
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: results-*
+          path: all
+      - name: Make the table
+        run: |
+          pip install --quiet websocket-client pypdf pillow
+          python tests/phone.py --sum-up all/*/results/*.json | tee -a "$GITHUB_STEP_SUMMARY"

@@ -3,3 +3,5 @@ dist/
 __pycache__/
 .venv/
 screenshots/
+results/
+emulator.log
