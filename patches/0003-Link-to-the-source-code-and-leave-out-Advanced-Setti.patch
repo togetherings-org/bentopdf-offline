@@ -1,0 +1,103 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:18:48 +0000
+Subject: [PATCH] Link to the source code, and leave out Advanced Settings
+
+The footer links to source/, where this build puts its source code and licenses. Advanced Settings is for choosing other
+addresses to load PyMuPDF, Ghostscript, and CoherentPDF from, and here they're part of the build.
+
+diff --git a/scripts/generate-i18n-pages.mjs b/scripts/generate-i18n-pages.mjs
+index 70dd226..5d22c2a 100644
+--- a/scripts/generate-i18n-pages.mjs
++++ b/scripts/generate-i18n-pages.mjs
+@@ -405,7 +405,7 @@ function processFileForLanguage(
+       BASE_PATH && href.startsWith(`${BASE_PATH}/`)
+         ? href.slice(BASE_PATH.length)
+         : href;
+-    if (/^\/(blog|docs)(\/|$)/.test(hrefWithoutBase)) {
++    if (/^\/(blog|docs|source)(\/|$)/.test(hrefWithoutBase)) {
+       return;
+     }
+ 
+diff --git a/simple-index.html b/simple-index.html
+index ae81b2f..9f6d3da 100644
+--- a/simple-index.html
++++ b/simple-index.html
+@@ -246,6 +246,11 @@
+               <span data-i18n="footer.version">Version</span>
+               <span id="app-version">{{appVersion}}</span>
+             </p>
++            <p class="text-gray-400 text-xs mt-2">
++              <a href="{{baseUrl}}source/index.html" class="underline hover:text-white"
++                >Source code and licenses</a
++              >
++            </p>
+           </div>
+           <div id="simple-mode-lang-switcher" class="flex-shrink-0"></div>
+         </div>
+diff --git a/src/js/i18n/i18n.ts b/src/js/i18n/i18n.ts
+index 1ee31a2..007b6ee 100644
+--- a/src/js/i18n/i18n.ts
++++ b/src/js/i18n/i18n.ts
+@@ -319,7 +319,7 @@ export const rewriteLinks = (): void => {
+       basePath && basePath !== '/' && href.startsWith(`${basePath}/`)
+         ? href.slice(basePath.length)
+         : href;
+-    if (/^\/(blog|docs)(\/|$|[?#])/.test(pathOnly)) {
++    if (/^\/(blog|docs|source)(\/|$|[?#])/.test(pathOnly)) {
+       return;
+     }
+ 
+diff --git a/src/partials/footer-simple.html b/src/partials/footer-simple.html
+index 6b893b2..3c22e0c 100644
+--- a/src/partials/footer-simple.html
++++ b/src/partials/footer-simple.html
+@@ -21,6 +21,11 @@
+           <span data-i18n="footer.version">Version</span>
+           <span id="app-version">{{appVersion}}</span>
+         </p>
++        <p class="text-gray-400 text-xs mt-2">
++          <a href="{{baseUrl}}source/index.html" class="underline hover:text-white"
++            >Source code and licenses</a
++          >
++        </p>
+       </div>
+       <div id="simple-mode-lang-switcher" class="flex-shrink-0"></div>
+     </div>
+diff --git a/src/partials/settings-modal.html b/src/partials/settings-modal.html
+index 4e86cde..b0444b4 100644
+--- a/src/partials/settings-modal.html
++++ b/src/partials/settings-modal.html
+@@ -153,32 +153,6 @@
+             ></div>
+           </label>
+         </div>
+-
+-        <!-- Advanced Settings Link -->
+-        <a
+-          href="wasm-settings.html"
+-          class="flex items-center justify-between p-4 bg-gray-900 rounded-lg border border-gray-700 hover:bg-gray-800 hover:border-indigo-500/50 transition-all group"
+-        >
+-          <div class="flex-1">
+-            <span
+-              class="text-sm font-medium text-gray-200 group-hover:text-white"
+-              data-i18n="settings.advancedSettings"
+-            >
+-              Advanced Settings
+-            </span>
+-            <p
+-              class="text-xs text-gray-400 mt-1"
+-              data-i18n="settings.advancedSettingsDescription"
+-            >
+-              Configure external processing modules (PyMuPDF, Ghostscript,
+-              CoherentPDF)
+-            </p>
+-          </div>
+-          <i
+-            data-lucide="chevron-right"
+-            class="w-5 h-5 text-gray-500 group-hover:text-indigo-400 transition-colors"
+-          ></i>
+-        </a>
+       </div>
+     </div>
+ 

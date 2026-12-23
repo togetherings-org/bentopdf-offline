@@ -1,0 +1,12 @@
+# When an issue changes: build the roadmap page (faya.togetherings.org/plans/) again. The steps live in
+# togetherings-org/plans (.github/workflows/track-issues.yml), so changing them there changes them everywhere.
+name: Plans
+
+on:
+  issues:
+    types: [opened, reopened, transferred, edited, closed, deleted, labeled, unlabeled]
+
+jobs:
+  plans:
+    uses: togetherings-org/plans/.github/workflows/track-issues.yml@main
+    secrets: inherit

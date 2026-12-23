@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0
+
+The first build: BentoPDF 2.8.12 for Faya Spot, at `/bentopdf/` (togetherings-org/plans#66).
+
+- Every tool loads from the box: PyMuPDF, Ghostscript, CoherentPDF, Tesseract for reading scans in 24 languages, and
+  the fonts.
+- Tools that can't work without HTTPS or the internet are turned off: Office files to PDF, certificate signatures,
+  timestamps, and PDF to TIFF.
+- Works on phones with Android 8 and 9, where BentoPDF 2.8.12 can't open PDFs.
+- Copy buttons and the workflow builder's protect, repair, linearize, and overlay steps work without HTTPS.
+- A page with the source code and licenses, to download from the box.
