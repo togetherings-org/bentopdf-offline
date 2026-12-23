@@ -1,0 +1,501 @@
+{
+  "_about": "What BentoPDF normally loads from the internet while people use it, and where the build puts it instead. packages: from the npm registry, checked against integrity (npm's own checksum). files: a file or folder in the package, and the folder (or folders and names) it goes to. fonts: the Noto fonts for each script, from Google's repository.",
+  "packages": [
+    {
+      "name": "@bentopdf/pymupdf-wasm",
+      "version": "0.11.16",
+      "integrity": "sha512-GPxxH2BokrS49fJa17mrt3hTBGRIDlMkLfJwk+tk45+ICTmIzcti7ACXT2JHK3FUJX916OQvnrJQb29ZajN3CA==",
+      "license": "AGPL-3.0-only",
+      "source": "https://github.com/alam00000/bentopdf-pymupdf-wasm",
+      "files": {
+        "dist/index.js": "wasm/pymupdf-0.11.16/dist/",
+        "assets/": "wasm/pymupdf-0.11.16/assets/"
+      }
+    },
+    {
+      "name": "@bentopdf/gs-wasm",
+      "version": "0.1.1",
+      "integrity": "sha512-EAliG+AxKLf46lOoDreddjOQtyTZGekJ2KRUXjygMFeg8vimOX44QKpim+t3HGHn0eXKbtsItcdN7qcjMSiuYQ==",
+      "license": "AGPL-3.0-only",
+      "source": "https://github.com/alam00000/bentopdf-gs-wasm",
+      "files": {
+        "assets/": "wasm/ghostscript-0.1.1/"
+      }
+    },
+    {
+      "name": "coherentpdf",
+      "version": "2.5.5",
+      "integrity": "sha512-AAD3RG7lq2n34AtH352sbNDhJ82yfp2vFUp63/+Vu7snAqW0vyvY33XuhZdj6ubZUlFe1DNSSEaYcyc7+jTJ5Q==",
+      "license": "AGPL-3.0-or-later",
+      "source": "https://github.com/coherentgraphics/coherentpdf.js",
+      "files": {
+        "dist/coherentpdf.browser.min.js": "wasm/coherentpdf-2.5.5/"
+      }
+    },
+    {
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "integrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tesseract.js",
+      "files": {
+        "dist/worker.min.js": "wasm/tesseract-7.0.0/"
+      }
+    },
+    {
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "integrity": "sha512-WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tesseract.js-core",
+      "files": {
+        "tesseract-core-lstm.wasm.js": "wasm/tesseract-7.0.0/core/",
+        "tesseract-core-simd-lstm.wasm.js": "wasm/tesseract-7.0.0/core/",
+        "tesseract-core-relaxedsimd-lstm.wasm.js": "wasm/tesseract-7.0.0/core/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/eng",
+      "version": "1.0.0",
+      "integrity": "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/eng.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/ara",
+      "version": "1.0.0",
+      "integrity": "sha512-bB60Av6dsv9LRUrlaM6SgnAwjUpdbanw9Jf3mbhDCZAhX7Cp8u7YjI8EWfCvMhH3R2QJT/2EA8cijqPANOhwaA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/ara.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/bel",
+      "version": "1.0.0",
+      "integrity": "sha512-BML4Sey803N7IIjVAa9W3oOMriy6YZYOAe4VXj4Mg/gz0qr+MVxZGTwx8m14H+iDB6MKUm2IGRyIdOHe0dIGTw==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/bel.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/cat",
+      "version": "1.0.0",
+      "integrity": "sha512-5tp/K5e7KKhJtWFJmJz01BydHth2blUVjsjVtsda2F5R4Zl0OElr5/jDvoDeZ9uoV2zHI7eQ4S2ClS0obZmqVQ==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/cat.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/dan",
+      "version": "1.0.0",
+      "integrity": "sha512-nlR/VS/YKJs8u0SSa3C+wUTIopPIKwVG016T4/Lk2BsUOME3EkXgHWyGbzfobd5+6dwA+FYaUB17GVgIo7Zphg==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/dan.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/deu",
+      "version": "1.0.0",
+      "integrity": "sha512-3ter1p2gFAiCd5CMC+PodZ9YY2UDomkKj+ytlKeeZqOUmhLx1SDnYPf5zog0g5MBbxYveW+8omI3PUflqHfZ4Q==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/deu.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/spa",
+      "version": "1.0.0",
+      "integrity": "sha512-9Ln+QKq/TNu4Hy4aOp5b4nXo9U0C6IqJMzNDpAJZe/fNtz6jXG9G/hQgR/Irxj+RGf0M7Xy1MNx1yl4wQUIfeg==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/spa.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/fas",
+      "version": "1.0.0",
+      "integrity": "sha512-TA2y9dabKPx5Uy9LHvsrkwljJfbyGhtHlfyLyNob6oYz2rTnj02cygUwFrGqlog5MRNSZOebJ9fzzrMuNHJSDQ==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/fas.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/fra",
+      "version": "1.0.0",
+      "integrity": "sha512-pp58gMaoyidoBBLd5y5rnf0WW0Y1994QrGqZrYatITqIU/AReUJMykD+YY3JDgvnmgz7uAx1UmhjjuyEmV8JEA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/fra.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/ind",
+      "version": "1.0.0",
+      "integrity": "sha512-bykwjIpoIR9jqHm+juv2FSMR8Xg3gNnAqYzu6nI01wMiTTMamyZE6r27Kvp39Mi34j9XHsvNAuKdZKzqV+YcgA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/ind.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/ita",
+      "version": "1.0.0",
+      "integrity": "sha512-Sx19NVYve5VAxEBDL6CWTX+evlvzV+iAS5ejJywcHVsmir/C9Tzw2fExoh97QFc06t48tYZA8VrMobsBzMAEhA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/ita.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/jpn",
+      "version": "1.0.0",
+      "integrity": "sha512-nUq2xHUjiWE6FRqkvLIIbByLZ39B8qNaBSOnVP4XIKGPKtZ1e0hiRnK7WhPfl8A+Fe7aNE1u/QoXXUym3TbSCA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/jpn.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/kor",
+      "version": "1.0.0",
+      "integrity": "sha512-tepYhsYiRJ8E44R27MHxVteEDDLfYQxuvM6u4JlEHcCYqwpefvI5TGzoMgB67kunOvtyEJYtT5zfJ/6R6FVU9w==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/kor.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/nld",
+      "version": "1.0.0",
+      "integrity": "sha512-Fq9TDxewYAw3YBLqLYEu3rziNUHq0F1NnnM49vI0E5o6S2oKcirhTumGvv8ws088+li1llyKXT9nfrHuxxetHQ==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/nld.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/pol",
+      "version": "1.0.0",
+      "integrity": "sha512-e9naSi/5kIXIMsymriFMUXJ2XWxRY/09qU9pkmEN28nAeMyF70EYkn4G3iHoB2oF/HNhZpy8lCIe1/I2L/BqKA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/pol.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/por",
+      "version": "1.0.0",
+      "integrity": "sha512-sQ7GqYUgKaMmV0vNujYoXLlXUp2e5RGGkJxQ3L59kUOaupIugLJeb1dqhrfgyb71XQw7ltdSuXdQIoaoS/rpsQ==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/por.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/rus",
+      "version": "1.0.0",
+      "integrity": "sha512-GVOaLultru90gsuVGjXyPCKsg4SMeExnqSnzb8Gb+9zZ0F4wbA6bgWu/metQlcmU7OwTnYVd4UdSH9D4yBMZEA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/rus.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/slk",
+      "version": "1.0.0",
+      "integrity": "sha512-F6iaXlIUkqW+FRV6O/HUOPw5jMAs/Z73zq4XqgHls+6V/f6E/8QgzRu9dn+hlEm4VuxNdiL0qSuJLtqQVBkGzA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/slk.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/swe",
+      "version": "1.0.0",
+      "integrity": "sha512-9BRWhTs8THTaBtFNvaTSZbL8gb14CH86TsdNjpDVBgm4kOS5RW8V6xfM91SEho4rlxyzAJPA909GRD1xsJbyJg==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/swe.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/tur",
+      "version": "1.0.0",
+      "integrity": "sha512-510AUJda8BsgrTchfIIH1uV1wfYp28+PLy74sxSQiHM0sLv9kjbNyooxUCo/R4TOjLQY0fXQ2QWwozWlSlXrkw==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/tur.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/ukr",
+      "version": "1.0.0",
+      "integrity": "sha512-W/i5g9xbyBHJxklEb0mU2iLENBzU9CgXk1LVg82aQ95IaRwNFjY1z5y0vMcydEHQLx/TeawGrHiqlWoyXWCDzA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/ukr.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/vie",
+      "version": "1.0.0",
+      "integrity": "sha512-hFxBtxSiCw6+64uxf0psrlLvcYA5kQimYhTSx1RwjbD5jSxe1bWg3EmipAozkzELQIFAMkJC5vu+ONGRem7YLA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/vie.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/chi_sim",
+      "version": "1.0.0",
+      "integrity": "sha512-iuErURkPbECDUazgsLn/r3c+tU2y5o5S/w14d0A/YiagfsjYyZKgTo75RUpsGJ311qtu0dIX4hqnXAAjmqf2CA==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/chi_sim.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@tesseract.js-data/chi_tra",
+      "version": "1.0.0",
+      "integrity": "sha512-uz0gqF7ncrJS4UTHGCkPntZXpoyo+mIg0Zs8QhF0TH3uzj2HkJpYmi8u1Pdwt2NW65UWJ51hzILWWy838da5dw==",
+      "license": "Apache-2.0",
+      "source": "https://github.com/naptha/tessdata",
+      "files": {
+        "4.0.0_best_int/chi_tra.traineddata.gz": "wasm/tesseract-data-1.0.0/"
+      }
+    },
+    {
+      "name": "@embedpdf/fonts-jp",
+      "version": "1.0.0",
+      "integrity": "sha512-BY2tv/mcICUUKf+M/bizf3RU65PMqKClJ/e5o9mgMibxyML0OQvEDwYMRPODQkKgJKXCO3ScHmVvcmXp6kt+fA==",
+      "license": "OFL-1.1",
+      "source": "https://github.com/embedpdf/embed-pdf-viewer",
+      "files": {
+        "fonts/NotoSansJP-Regular.otf": [
+          "fonts/editor/fonts-jp@1.0.0/fonts/",
+          "fonts/ocr/NotoSansCJKjp-Regular.otf"
+        ]
+      }
+    },
+    {
+      "name": "@embedpdf/fonts-kr",
+      "version": "1.0.0",
+      "integrity": "sha512-bh88HXSvOBS581kgmihWY7Ijp9hBsvlmXogFG5LSNx9UBAobRcakZiFMGieRBc06hUSkpo7WhjaFM/z/SfQ8dQ==",
+      "license": "OFL-1.1",
+      "source": "https://github.com/embedpdf/embed-pdf-viewer",
+      "files": {
+        "fonts/NotoSansKR-Regular.otf": [
+          "fonts/editor/fonts-kr@1.0.0/fonts/",
+          "fonts/ocr/NotoSansCJKkr-Regular.otf"
+        ]
+      }
+    },
+    {
+      "name": "@embedpdf/fonts-sc",
+      "version": "1.0.0",
+      "integrity": "sha512-ETXl7XCwaQLSSvMO3EUDwMNqtL64kX2LlFxarTRi/NsIGGOIxUurGfKtrkmtnKHrWy1jAJSt6oxK2uJhvdvQIw==",
+      "license": "OFL-1.1",
+      "source": "https://github.com/embedpdf/embed-pdf-viewer",
+      "files": {
+        "fonts/NotoSansHans-Regular.otf": [
+          "fonts/editor/fonts-sc@1.0.0/fonts/",
+          "fonts/ocr/NotoSansCJKsc-Regular.otf"
+        ]
+      }
+    },
+    {
+      "name": "@embedpdf/fonts-tc",
+      "version": "1.0.0",
+      "integrity": "sha512-rGZJbVD6DYS5BbXdpEMnWkpVF0Knar+bsiyb2o3+YRx7O8eyFubEBQUSUInirQk69HA6fc3GhYCg7TyC/oD76Q==",
+      "license": "OFL-1.1",
+      "source": "https://github.com/embedpdf/embed-pdf-viewer",
+      "files": {
+        "fonts/NotoSansHant-Regular.otf": [
+          "fonts/editor/fonts-tc@1.0.0/fonts/",
+          "fonts/ocr/NotoSansCJKtc-Regular.otf"
+        ]
+      }
+    },
+    {
+      "name": "@embedpdf/fonts-arabic",
+      "version": "1.0.0",
+      "integrity": "sha512-SnGvQb+LwPZQO2WjjvlmXrJZolJUfLYbLZQSaYUw1vrQyMyJKT4LewvJGG+hZ+Yz2fz7OMIQ+4Gc98mGODZtOg==",
+      "license": "OFL-1.1",
+      "source": "https://github.com/embedpdf/embed-pdf-viewer",
+      "files": {
+        "fonts/NotoNaskhArabic-Regular.ttf": "fonts/editor/fonts-arabic@1.0.0/fonts/"
+      }
+    },
+    {
+      "name": "@embedpdf/fonts-hebrew",
+      "version": "1.0.0",
+      "integrity": "sha512-5HVAKGL7VqPeTxxADDrSqAFBxfmAXdP8fIqrPwJIKkqdK2643bOer8CqnnpO3/nPoFhkzxhttWMB9BGiqSW62w==",
+      "license": "OFL-1.1",
+      "source": "https://github.com/embedpdf/embed-pdf-viewer",
+      "files": {
+        "fonts/NotoSansHebrew-Regular.ttf": "fonts/editor/fonts-hebrew@1.0.0/fonts/"
+      }
+    },
+    {
+      "name": "@embedpdf/fonts-latin",
+      "version": "1.0.0",
+      "integrity": "sha512-LLYysdr8O6sRNzhmW3PbF3AeA8xnqvOi4XLFfIfNlW5uEZ+qsJdcfd78Q78sFJMhlaOAYFMziMMsnOzmx463rA==",
+      "license": "OFL-1.1",
+      "source": "https://github.com/embedpdf/embed-pdf-viewer",
+      "files": {
+        "fonts/NotoSans-Regular.ttf": "fonts/editor/fonts-latin@1.0.0/fonts/"
+      }
+    }
+  ],
+  "fonts": {
+    "license": "OFL-1.1",
+    "source": "https://github.com/googlefonts/noto-fonts",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoNaskhArabic/NotoNaskhArabic-Regular.ttf",
+        "sha256": "2f4b88e6ee50fa82c617e2d1d4ba18281cb1c6cd71c3af3ec64970c23995db4b",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/unhinted/ttf/NotoSansDevanagari/NotoSansDevanagari-Regular.ttf",
+        "sha256": "62484c0da3a4e3cbf62ca98c25c92596f640486e154dfbec8b333a6150bbf985",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansBengali/NotoSansBengali-Regular.ttf",
+        "sha256": "6300c5370cd688b0641343de4c786de6d412bb6c578d129dae75e93a0322dcab",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansGujarati/NotoSansGujarati-Regular.ttf",
+        "sha256": "8d5c22d7b729ef2839e6d1fe2cde77b2d083907be3659bca63676baa76e01fd6",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansKannada/NotoSansKannada-Regular.ttf",
+        "sha256": "5c804033c57f2c2844b1cd425f45b9a78d81d2f71bf358351b24258ebe168aea",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansMalayalam/NotoSansMalayalam-Regular.ttf",
+        "sha256": "42eb462ff13e820ebbeaaec4e7b426bd1de145d02cef8b634f5a3efd376b513c",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansOriya/NotoSansOriya-Regular.ttf",
+        "sha256": "b8d8bd784b9d09c0668233437359913c93a3a83bf37d92ecde859e2bc728a0e0",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansGurmukhi/NotoSansGurmukhi-Regular.ttf",
+        "sha256": "bbde4d85fdfb998eff6921cb2c7a9a7924a1c95560a6aa9a06172530e4f596da",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansTamil/NotoSansTamil-Regular.ttf",
+        "sha256": "6532db33b8b264abe3a098a40619feb489b5ddf5ab1d2b46e72b51eeb548001b",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansTelugu/NotoSansTelugu-Regular.ttf",
+        "sha256": "2c05072e8018a9be1cb0582953d9edf9a0cf129cdfb74e611de763b09c411f7f",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansSinhala/NotoSansSinhala-Regular.ttf",
+        "sha256": "a966549310b2d3046ba25bbeef11985428ff9356fa656fd6118bc90fb82df031",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansThai/NotoSansThai-Regular.ttf",
+        "sha256": "404ddfb5ed0aaa6b6ec8a85700d682978992062d67da93903967b56cbd9a4acc",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansKhmer/NotoSansKhmer-Regular.ttf",
+        "sha256": "5c1ec068352f1e1fe8e7a3218230360d054e104d377ef40c0423b17c34c3c259",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansLao/NotoSansLao-Regular.ttf",
+        "sha256": "4a64d40850990992913d4be44b2e87a93d52f76882c1f0c0755edcb12ec57aa2",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansMyanmar/NotoSansMyanmar-Regular.ttf",
+        "sha256": "9dd2bc76a822a974efce803a4b07302d14d01d5c1fa9e33a258d15a9cb513a7d",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansHebrew/NotoSansHebrew-Regular.ttf",
+        "sha256": "a7fa16fffb27bedb060a0866267c29e9859aeb9c21cc33f5b3aaf6eb062eca85",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansGeorgian/NotoSansGeorgian-Regular.ttf",
+        "sha256": "b36ab61cbdd820ffd32f957f704f5bf0c53655e820b7a64001091058919a11a6",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansEthiopic/NotoSansEthiopic-Regular.ttf",
+        "sha256": "e3a81ca66eb6d6b1a50a287c1dba18195541f69e0986f8b49a42658aa592ff0d",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifTibetan/NotoSerifTibetan-Regular.ttf",
+        "sha256": "3dd3876c670008cef5e29a79392fc8874d9bb9e349fc54755b2861c050c0fd7c",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansCherokee/NotoSansCherokee-Regular.ttf",
+        "sha256": "b1fc4e947c0647dc79e88a6583c3b50d81d533732cd9be821d4d4999def842cd",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansArmenian/NotoSansArmenian-Regular.ttf",
+        "sha256": "c3332abfe298018517d7f5b687a9c0f5c92f163ea9258f23934eaa7a9378f40e",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansSyriac/NotoSansSyriac-Regular.ttf",
+        "sha256": "7e05622602dd5333006807f61b30452a94cca0a0791047a120edff00cf189082",
+        "to": "fonts/ocr/"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Regular.ttf",
+        "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+        "to": "fonts/ocr/"
+      }
+    ]
+  }
+}

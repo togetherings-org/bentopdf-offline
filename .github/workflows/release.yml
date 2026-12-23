@@ -1,0 +1,41 @@
+# When a release is published (tag vX.Y.Z, the same as VERSION), makes the build and attaches it, with its checksum.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Attach the build
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - name: Check the tag matches the version
+        run: |
+          test "v$(cat VERSION)" = "$TAG" || { echo "::error::Tag $TAG doesn't match VERSION, $(cat VERSION)"; exit 1; }
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build BentoPDF for the box
+        run: python tools/build.py box
+      - name: Check the build's files
+        run: python tests/check_build.py dist/bentopdf-offline-box-*/
+      - name: Attach it to the release
+        run: |
+          gh release upload "$TAG" dist/*.tar.xz dist/SHA256SUMS --clobber
+          if [ -z "$(gh release view "$TAG" --json body --jq .body)" ]; then
+            awk -v v="$(cat VERSION)" '$0 == "## " v {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md
+            gh release edit "$TAG" --notes-file notes.md
+          fi

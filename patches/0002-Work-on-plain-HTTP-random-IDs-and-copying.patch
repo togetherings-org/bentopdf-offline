@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:18:34 +0000
+Subject: [PATCH] Work on plain HTTP: random IDs and copying
+
+Browsers leave crypto.randomUUID() and navigator.clipboard out of pages that aren't on HTTPS or localhost. The workflow
+builder's encrypt, repair, linearize, and overlay steps need the first, and every copy button needs the second.
+
+diff --git a/src/js/main.ts b/src/js/main.ts
+index d811fa0..2c32183 100644
+--- a/src/js/main.ts
++++ b/src/js/main.ts
+@@ -1,5 +1,6 @@
+ import './utils/map-upsert-polyfill.js';
+ import './utils/base64-hex-polyfill.js';
++import './utils/plain-http-polyfill.js';
+ import './utils/setup-pdf-worker.js';
+ import { categories } from './config/tools.js';
+ import { dom, switchView, hideAlert } from './ui.js';
+diff --git a/src/js/utils/plain-http-polyfill.ts b/src/js/utils/plain-http-polyfill.ts
+new file mode 100644
+index 0000000..0f283a5
+--- /dev/null
++++ b/src/js/utils/plain-http-polyfill.ts
+@@ -0,0 +1,59 @@
++// What browsers leave out of pages on plain HTTP (anything but HTTPS and localhost), as on a box
++// on a local network: crypto.randomUUID(), and copying with navigator.clipboard.
++
++if (
++  typeof crypto !== 'undefined' &&
++  typeof crypto.randomUUID !== 'function' &&
++  typeof crypto.getRandomValues === 'function'
++) {
++  Object.defineProperty(crypto, 'randomUUID', {
++    configurable: true,
++    writable: true,
++    value: function randomUUID(): string {
++      const bytes = crypto.getRandomValues(new Uint8Array(16));
++      bytes[6] = (bytes[6] & 0x0f) | 0x40;
++      bytes[8] = (bytes[8] & 0x3f) | 0x80;
++      const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0'));
++      return [
++        hex.slice(0, 4),
++        hex.slice(4, 6),
++        hex.slice(6, 8),
++        hex.slice(8, 10),
++        hex.slice(10),
++      ]
++        .map((part) => part.join(''))
++        .join('-');
++    },
++  });
++}
++
++// The older way to copy, which works on plain HTTP while handling a click.
++function copyText(text: string): Promise<void> {
++  const focused = document.activeElement as HTMLElement | null;
++  const area = document.createElement('textarea');
++  area.value = text;
++  area.readOnly = true;
++  area.style.position = 'fixed';
++  area.style.opacity = '0';
++  document.body.append(area);
++  area.select();
++  let copied: boolean;
++  try {
++    copied = document.execCommand('copy');
++  } finally {
++    area.remove();
++    focused?.focus();
++  }
++  return copied
++    ? Promise.resolve()
++    : Promise.reject(new Error('The browser did not allow copying'));
++}
++
++if (typeof document !== 'undefined' && !navigator.clipboard) {
++  Object.defineProperty(navigator, 'clipboard', {
++    configurable: true,
++    value: { writeText: copyText },
++  });
++}
++
++export {};

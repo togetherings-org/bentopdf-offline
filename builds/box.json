@@ -1,0 +1,27 @@
+{
+  "_about": "The build for Faya Spot, or any server on a local network without HTTPS. base_url: the folder it's served from. simple_mode: BentoPDF without its marketing pages. disabled_tools: tools that can't work there, by the names of their pages. remove: what else to leave out, as paths in the finished build.",
+  "name": "box",
+  "base_url": "/bentopdf/",
+  "simple_mode": true,
+  "disabled_tools": [
+    "word-to-pdf",
+    "excel-to-pdf",
+    "powerpoint-to-pdf",
+    "odt-to-pdf",
+    "ods-to-pdf",
+    "odp-to-pdf",
+    "odg-to-pdf",
+    "rtf-to-pdf",
+    "pub-to-pdf",
+    "vsd-to-pdf",
+    "pages-to-pdf",
+    "wpd-to-pdf",
+    "wps-to-pdf",
+    "digital-sign-pdf",
+    "timestamp-pdf",
+    "pdf-to-tiff"
+  ],
+  "remove": [
+    "libreoffice-wasm"
+  ]
+}

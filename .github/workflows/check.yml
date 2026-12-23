@@ -1,0 +1,117 @@
+# Makes the build and tries it in a browser, on every pull request and every change to main.
+name: Check
+
+on:
+  push:
+    branches: [main]     # pull requests run the checks themselves
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    name: Patches, settings, and scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install yamllint
+        run: pip install --quiet yamllint
+      - name: yamllint
+        run: yamllint --strict .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build BentoPDF for the box
+        run: python tools/build.py box
+      - name: Check the build's files
+        run: python tests/check_build.py dist/bentopdf-offline-box-*/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: dist/*.tar.xz
+          compression-level: 0
+          retention-days: 14
+
+  browser:
+    name: Browser tests (${{ matrix.name }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: newest Chromium
+            chrome: ""
+          # The last Chrome for Android 8 and 9.
+          - name: Chrome 138
+            chrome: 138.0.7204.183
+            sha256: 085393c89646c06141c7f2eb2d8a4620a5bc86b2df897ca3d1b256e8b222175a
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: dist
+      - name: Unpack the build
+        run: tar -xf dist/*.tar.xz -C dist
+      - name: Install nginx and the browser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends nginx-light
+          pip install --quiet playwright "pypdf[crypto]" pillow
+          python -m playwright install --with-deps chromium
+      - name: Get Chrome ${{ matrix.chrome }}
+        if: matrix.chrome
+        run: |
+          curl -fsSL --retry 3 -o chrome.zip \
+            "https://storage.googleapis.com/chrome-for-testing-public/${{ matrix.chrome }}/linux64/chrome-linux64.zip"
+          echo "${{ matrix.sha256 }}  chrome.zip" | sha256sum -c -
+          unzip -q chrome.zip
+          echo "CHROME=$PWD/chrome-linux64/chrome" >> "$GITHUB_ENV"
+      - name: Try the tools on plain HTTP, with no internet
+        run: python tests/browser.py dist/bentopdf-offline-box-*/
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-${{ matrix.chrome || 'newest' }}
+          path: screenshots
+          if-no-files-found: ignore
+
+  # The name a "Protect main" ruleset asks for: it passes only when every job above passed.
+  # Add new jobs to "needs".
+  checks-passed:
+    name: Checks passed
+    if: always()
+    needs: [files, build, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed
+        run: |
+          echo '${{ toJSON(needs) }}'
+          test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = "false"

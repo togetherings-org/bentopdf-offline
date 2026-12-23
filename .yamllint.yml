@@ -1,0 +1,12 @@
+extends: default
+
+ignore: |
+  work/
+  dist/
+
+rules:
+  line-length: disable
+  comments: disable
+  document-start: disable
+  truthy:
+    allowed-values: ["true", "false", "on"]
