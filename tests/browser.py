@@ -20,6 +20,7 @@ import traceback
 import zipfile
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
@@ -309,6 +310,55 @@ def ocr_arabic(browser):
     page.locator("#ocr-results").wait_for(timeout=180_000)
     found = page.locator("#ocr-text-output").input_value()
     assert re.search("[\u0600-\u06ff]", found), found
+
+
+def pictures_to_pdf(browser, tool, files, quality="medium"):
+    """The pages' sizes, and whether the tool loaded PyMuPDF."""
+    page = browser.open(tool)
+    page.locator("#file-input").set_input_files([
+        {"name": name, "mimeType": f"image/{name.rsplit('.', 1)[1]}", "buffer": data} for name, data in files])
+    page.locator("#jpg-pdf-quality").select_option(quality)
+    pages = PdfReader(io.BytesIO(browser.press_process())).pages
+    loaded = page.evaluate("performance.getEntriesByType('resource').some(file => file.name.includes('pyodide'))")
+    return [(round(page.mediabox.width), round(page.mediabox.height)) for page in pages], loaded
+
+
+@test
+def pictures(browser):
+    """JPG and PNG pictures become a PDF without PyMuPDF, which is too large for phones with 1 GB of memory. Photos
+    taken with the phone on its side are turned upright, and scans keep their size."""
+    def picture(kind, **settings):
+        file = io.BytesIO()
+        Image.linear_gradient("L").resize((400, 200)).convert("RGB").save(file, kind, **settings)
+        return file.getvalue()
+    turned = Image.Exif()
+    turned[0x0112] = 6
+    files = [("plain.jpg", picture("JPEG")), ("turned.jpg", picture("JPEG", exif=turned)),
+             ("scan.jpg", picture("JPEG", dpi=(200, 200)))]
+    upright, sideways = (300, 150), (150, 300)
+    check(pictures_to_pdf(browser, "jpg-to-pdf", files, "high"), ([upright, sideways, (144, 72)], False))
+    check(pictures_to_pdf(browser, "jpg-to-pdf", files), ([upright, sideways, upright], False))
+    files.append(("plain.png", picture("PNG")))
+    for quality, scan in (("high", (144, 72)), ("low", upright)):
+        check(pictures_to_pdf(browser, "image-to-pdf", files, quality), ([upright, sideways, scan, upright], False))
+    # The browser can't read this type, so it still takes PyMuPDF.
+    check(pictures_to_pdf(browser, "image-to-pdf", [("plain.tiff", picture("TIFF"))]), ([upright], True))
+
+
+@test
+def memory_note(browser):
+    """Tools that always load PyMuPDF say on a phone that they need 2 GB of memory. Computers don't show it."""
+    check(browser.tool("pdf-to-word", ONE).locator("#memory-note").is_visible(), False)
+    phone = browser.context.browser.new_context(viewport={"width": 320, "height": 568}, has_touch=True, is_mobile=True)
+    page = phone.new_page()
+    for address, words in (("pdf-to-word", "2 GB of memory"), ("fr/pdf-to-word", "2 Go de mémoire")):
+        page.goto(SITE + address)
+        page.locator("#memory-note").wait_for()
+        assert words in page.locator("#memory-note").inner_text(), page.locator("#memory-note").inner_text()
+    page.goto(SITE + "jpg-to-pdf")
+    page.wait_for_timeout(1000)
+    check(page.locator("#memory-note").count(), 0)
+    phone.close()
 
 
 @test

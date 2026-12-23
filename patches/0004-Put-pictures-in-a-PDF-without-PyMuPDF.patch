@@ -1,0 +1,205 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 22:19:18 +0000
+Subject: [PATCH] Put pictures in a PDF without PyMuPDF
+
+PyMuPDF takes over 500 MB of memory before it starts, so Images to PDF and JPG to PDF crash on phones with 1 GB. JPG and
+PNG pictures now go through pdf-lib, which BentoPDF has already. Other types that the browser can't turn into a JPG first
+(JP2, TIFF, PSD, and so on) still use PyMuPDF.
+
+diff --git a/src/js/logic/image-to-pdf-page.ts b/src/js/logic/image-to-pdf-page.ts
+index da8227c..79126bf 100644
+--- a/src/js/logic/image-to-pdf-page.ts
++++ b/src/js/logic/image-to-pdf-page.ts
+@@ -8,6 +8,7 @@ import {
+   moveItem,
+ } from '@/js/utils/sortable-file-list.js';
+ import { loadPyMuPDF } from '@/js/utils/pymupdf-loader.js';
++import { lightImagesToPdf } from '@/js/utils/light-images-to-pdf.js';
+ import type { PyMuPDFInstance } from '@/types';
+ import {
+   getSelectedQuality,
+@@ -209,11 +210,15 @@ async function convertToPdf() {
+       }
+     }
+ 
+-    showLoader('Loading engine...');
+-    const mupdf = await ensurePyMuPDF();
+-
+     showLoader('Converting images to PDF...');
+-    const pdfBlob = await mupdf.imagesToPdf(processedFiles);
++    let pdfBlob = await lightImagesToPdf(processedFiles);
++    if (!pdfBlob) {
++      showLoader('Loading engine...');
++      const mupdf = await ensurePyMuPDF();
++
++      showLoader('Converting images to PDF...');
++      pdfBlob = await mupdf.imagesToPdf(processedFiles);
++    }
+ 
+     downloadFile(pdfBlob, 'images_to_pdf.pdf');
+ 
+diff --git a/src/js/logic/jpg-to-pdf-page.ts b/src/js/logic/jpg-to-pdf-page.ts
+index 49f3adb..9b6fb21 100644
+--- a/src/js/logic/jpg-to-pdf-page.ts
++++ b/src/js/logic/jpg-to-pdf-page.ts
+@@ -8,6 +8,7 @@ import {
+   moveItem,
+ } from '../utils/sortable-file-list.js';
+ import { loadPyMuPDF } from '../utils/pymupdf-loader.js';
++import { lightImagesToPdf } from '../utils/light-images-to-pdf.js';
+ import type { PyMuPDFInstance } from '@/types';
+ import {
+   getSelectedQuality,
+@@ -196,19 +197,23 @@ async function convertToPdf() {
+     return;
+   }
+ 
+-  showLoader('Loading engine...');
++  showLoader('Converting images to PDF...');
+ 
+   try {
+-    const mupdf = await ensurePyMuPDF();
+-
+-    showLoader('Converting images to PDF...');
+     const quality = getSelectedQuality();
+     const compressedFiles: File[] = [];
+     for (const file of files) {
+       compressedFiles.push(await compressImageFile(file, quality));
+     }
+ 
+-    const pdfBlob = await mupdf.imagesToPdf(compressedFiles);
++    let pdfBlob = await lightImagesToPdf(compressedFiles);
++    if (!pdfBlob) {
++      showLoader('Loading engine...');
++      const mupdf = await ensurePyMuPDF();
++
++      showLoader('Converting images to PDF...');
++      pdfBlob = await mupdf.imagesToPdf(compressedFiles);
++    }
+ 
+     downloadFile(pdfBlob, 'from_jpgs.pdf');
+ 
+diff --git a/src/js/utils/light-images-to-pdf.ts b/src/js/utils/light-images-to-pdf.ts
+new file mode 100644
+index 0000000..1fcb256
+--- /dev/null
++++ b/src/js/utils/light-images-to-pdf.ts
+@@ -0,0 +1,114 @@
++import {
++  PDFDocument as PDFLibDocument,
++  concatTransformationMatrix,
++  drawObject,
++  popGraphicsState,
++  pushGraphicsState,
++} from 'pdf-lib';
++
++interface Layout {
++  // EXIF's number for how the picture is turned: 1 is upright.
++  orientation: number;
++  dpi: number;
++}
++
++const DEFAULT_LAYOUT: Layout = { orientation: 1, dpi: 96 };
++
++const isJpg = (bytes: Uint8Array) => bytes[0] === 0xff && bytes[1] === 0xd8;
++const isPng = (bytes: Uint8Array) =>
++  bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e;
++
++function validDpi(dpi: number): number {
++  return dpi >= 72 && dpi <= 4800 ? Math.round(dpi) : DEFAULT_LAYOUT.dpi;
++}
++
++function readExif(view: DataView, start: number, layout: Layout): void {
++  const little = view.getUint16(start) === 0x4949;
++  const directory = start + view.getUint32(start + 4, little);
++  const count = view.getUint16(directory, little);
++  for (let i = 0; i < count; i++) {
++    const entry = directory + 2 + 12 * i;
++    if (view.getUint16(entry, little) === 0x0112) {
++      const orientation = view.getUint16(entry + 8, little);
++      if (orientation >= 1 && orientation <= 8) {
++        layout.orientation = orientation;
++      }
++    }
++  }
++}
++
++function readLayout(bytes: Uint8Array): Layout {
++  const layout = { ...DEFAULT_LAYOUT };
++  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
++  try {
++    if (isPng(bytes)) {
++      for (let at = 8; at < bytes.length; at += 12 + view.getUint32(at)) {
++        const name = view.getUint32(at + 4);
++        if (name === 0x49444154) break; // IDAT: the picture itself
++        if (name === 0x70485973 && bytes[at + 16] === 1) {
++          layout.dpi = validDpi(view.getUint32(at + 8) * 0.0254); // pHYs
++        }
++      }
++      return layout;
++    }
++    for (let at = 2; bytes[at] === 0xff && bytes[at + 1] !== 0xda; ) {
++      if (bytes[at + 1] === 0xe0 && view.getUint32(at + 4) === 0x4a464946) {
++        const perUnit = view.getUint16(at + 12); // JFIF: per inch or per cm
++        if (bytes[at + 11] === 1) layout.dpi = validDpi(perUnit);
++        if (bytes[at + 11] === 2) layout.dpi = validDpi(perUnit * 2.54);
++      }
++      if (bytes[at + 1] === 0xe1 && view.getUint32(at + 4) === 0x45786966) {
++        readExif(view, at + 10, layout);
++      }
++      at += 2 + view.getUint16(at + 2);
++    }
++  } catch {
++    // A damaged header: what was read so far is enough.
++  }
++  return layout;
++}
++
++/**
++ * Puts JPG and PNG pictures on pages with pdf-lib, one to a page. PyMuPDF does
++ * the same, but takes over 500 MB of memory before it starts, which is more
++ * than a phone with 1 GB has. Gives null when a picture is of another type, or
++ * can't be read: those still need PyMuPDF.
++ */
++export async function lightImagesToPdf(files: File[]): Promise<Blob | null> {
++  try {
++    const pdfDoc = await PDFLibDocument.create();
++    for (const file of files) {
++      const bytes = new Uint8Array(await file.arrayBuffer());
++      if (!isJpg(bytes) && !isPng(bytes)) return null;
++      const image = isJpg(bytes)
++        ? await pdfDoc.embedJpg(bytes)
++        : await pdfDoc.embedPng(bytes);
++      const { orientation, dpi } = readLayout(bytes);
++      const onItsSide = orientation >= 5;
++      const w = ((onItsSide ? image.height : image.width) * 72) / dpi;
++      const h = ((onItsSide ? image.width : image.height) * 72) / dpi;
++      const matrix = [
++        [w, 0, 0, h, 0, 0],
++        [-w, 0, 0, h, w, 0],
++        [-w, 0, 0, -h, w, h],
++        [w, 0, 0, -h, 0, h],
++        [0, -h, -w, 0, w, h],
++        [0, -h, w, 0, 0, h],
++        [0, h, w, 0, 0, 0],
++        [0, h, -w, 0, w, 0],
++      ][orientation - 1] as [number, number, number, number, number, number];
++      const page = pdfDoc.addPage([w, h]);
++      page.pushOperators(
++        pushGraphicsState(),
++        concatTransformationMatrix(...matrix),
++        drawObject(page.node.newXObject('Image', image.ref)),
++        popGraphicsState()
++      );
++    }
++    const pdfBytes = await pdfDoc.save();
++    return new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
++  } catch (error) {
++    console.warn('[LightImagesToPdf] Using PyMuPDF instead:', error);
++    return null;
++  }
++}
+-- 
+2.43.0
+

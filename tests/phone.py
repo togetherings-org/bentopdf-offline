@@ -578,6 +578,18 @@ def pictures(page, job):
     check("pages", len(reader(page.download()).pages), len(job.pictures))
 
 
+@tool("Images to PDF")
+def images(page, job):
+    page.open("image-to-pdf", *job.pictures)
+    check("pages", len(reader(page.download()).pages), len(job.pictures))
+
+
+@tool("PDF to PDF/A")
+def pdfa(page, job):
+    page.open("pdf-to-pdfa", job.file)
+    check("pages", len(reader(page.download()).pages), job.pages)
+
+
 @tool("Read a scan", sizes=("scan-1", "scan-5"))
 def ocr(page, job):
     page.open("ocr-pdf", job.file)
@@ -677,7 +689,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("build", type=Path, nargs="?")
     parser.add_argument("--size", choices=SIZES, action="append")
-    parser.add_argument("--tool", action="append", help=f"one of: {', '.join(TOOLS)}")
+    parser.add_argument("--tools", help=f"only these, with commas between: {', '.join(TOOLS)}")
     parser.add_argument("--slow", type=int, default=1, help="how many times slower to make the page's main thread")
     parser.add_argument("--limit", type=int, default=240, help="seconds for each tool")
     parser.add_argument("--computer", metavar="CHROME", help="use this Chrome on the computer in place of the phone")
@@ -687,6 +699,9 @@ def main():
     if options.sum_up:
         print(sum_up(options.sum_up))
         return
+    tools = [name.strip() for name in options.tools.split(",")] if options.tools else list(TOOLS)
+    if unknown := set(tools) - set(TOOLS):
+        parser.error(f"no such tool: {', '.join(sorted(unknown))}")
     device = Computer(options.computer) if options.computer else Phone()
     options.results.parent.mkdir(parents=True, exist_ok=True)
     font = options.build / "bentopdf/fonts/ocr/NotoSans-Regular.ttf"
@@ -700,7 +715,7 @@ def main():
             job.size, (job.original, job.pages, photos) = size, phone_files.make(size, Path(folder), font)
             job.file, job.other, *job.pictures = device.prepare([job.original, other, *photos])
             for name, (_, sizes) in TOOLS.items():
-                if size in sizes and (not options.tool or name in options.tool):
+                if size in sizes and name in tools:
                     entry = try_tool(device, name, job, options.slow, options.limit, options.results.parent)
                     run["results"].append(entry)
                     print(f"{name}, {size}: {entry['result']} ({entry['seconds']} s), {entry['pauses']} pauses, "

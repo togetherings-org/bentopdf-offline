@@ -1,0 +1,328 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 22:20:16 +0000
+Subject: [PATCH] Say which tools need a phone with 2 GB of memory
+
+A note under the name of the 19 tools that always load PyMuPDF, on phones and tablets only. Pages on plain HTTP can't find
+out how much memory there is.
+
+diff --git a/public/locales/ar/ui.json b/public/locales/ar/ui.json
+index de24aa9..01ea0eb 100644
+--- a/public/locales/ar/ui.json
++++ b/public/locales/ar/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "على الهاتف، تحتاج هذه الأداة إلى ذاكرة (RAM) بسعة 2 غيغابايت أو أكثر.",
+   "(corrected)": "(تم التصحيح)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/be/ui.json b/public/locales/be/ui.json
+index 06a9966..e3d77d5 100644
+--- a/public/locales/be/ui.json
++++ b/public/locales/be/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "На тэлефоне гэтаму інструменту патрэбна не менш за 2 ГБ памяці (RAM).",
+   "(corrected)": "(выпраўлена)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} КБ)",
+diff --git a/public/locales/ca/ui.json b/public/locales/ca/ui.json
+index 9e17946..93159e2 100644
+--- a/public/locales/ca/ui.json
++++ b/public/locales/ca/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "En un telèfon, aquesta eina necessita 2 GB de memòria (RAM) o més.",
+   "(corrected)": "(corregit)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/da/ui.json b/public/locales/da/ui.json
+index d74f7db..876909b 100644
+--- a/public/locales/da/ui.json
++++ b/public/locales/da/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "På en telefon kræver dette værktøj mindst 2 GB hukommelse (RAM).",
+   "(corrected)": "(rettet)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/de/ui.json b/public/locales/de/ui.json
+index 1e9790d..6a09eaa 100644
+--- a/public/locales/de/ui.json
++++ b/public/locales/de/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Auf einem Smartphone benötigt dieses Werkzeug mindestens 2 GB Arbeitsspeicher (RAM).",
+   "(corrected)": "(korrigiert)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/es/ui.json b/public/locales/es/ui.json
+index 9095d8f..550891f 100644
+--- a/public/locales/es/ui.json
++++ b/public/locales/es/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "En un teléfono, esta herramienta necesita 2 GB de memoria (RAM) o más.",
+   "(corrected)": "(corregido)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/fa/ui.json b/public/locales/fa/ui.json
+index 6009ab2..846c8f9 100644
+--- a/public/locales/fa/ui.json
++++ b/public/locales/fa/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "این ابزار در تلفن به ۲ گیگابایت حافظه (RAM) یا بیشتر نیاز دارد.",
+   "(corrected)": "(اصلاح‌شده)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/fr/ui.json b/public/locales/fr/ui.json
+index 5776ab1..b35bbdb 100644
+--- a/public/locales/fr/ui.json
++++ b/public/locales/fr/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Sur un téléphone, cet outil a besoin d’au moins 2 Go de mémoire (RAM).",
+   "(corrected)": "(corrigé)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} Ko)",
+diff --git a/public/locales/id/ui.json b/public/locales/id/ui.json
+index b53d4e2..f558ba4 100644
+--- a/public/locales/id/ui.json
++++ b/public/locales/id/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Di ponsel, alat ini memerlukan memori (RAM) 2 GB atau lebih.",
+   "(corrected)": "(dikoreksi)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/it/ui.json b/public/locales/it/ui.json
+index 3069106..ae34154 100644
+--- a/public/locales/it/ui.json
++++ b/public/locales/it/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Su un telefono, questo strumento richiede almeno 2 GB di memoria (RAM).",
+   "(corrected)": "(corretto)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/ja/ui.json b/public/locales/ja/ui.json
+index 3a6f7d3..1ff968a 100644
+--- a/public/locales/ja/ui.json
++++ b/public/locales/ja/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "スマートフォンでは、このツールに 2 GB 以上のメモリ（RAM）が必要です。",
+   "(corrected)": "(修正済み)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/ko/ui.json b/public/locales/ko/ui.json
+index ff77323..e966e66 100644
+--- a/public/locales/ko/ui.json
++++ b/public/locales/ko/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "휴대전화에서 이 도구를 사용하려면 2GB 이상의 메모리(RAM)가 필요합니다.",
+   "(corrected)": "(수정됨)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/nl/ui.json b/public/locales/nl/ui.json
+index 8b4fe70..b33576a 100644
+--- a/public/locales/nl/ui.json
++++ b/public/locales/nl/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Op een telefoon heeft deze tool minstens 2 GB geheugen (RAM) nodig.",
+   "(corrected)": "(gecorrigeerd)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/pl/ui.json b/public/locales/pl/ui.json
+index b6b3e8f..8362fbf 100644
+--- a/public/locales/pl/ui.json
++++ b/public/locales/pl/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Na telefonie to narzędzie wymaga co najmniej 2 GB pamięci (RAM).",
+   "(corrected)": "(poprawiono)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/pt/ui.json b/public/locales/pt/ui.json
+index 80eaa51..831b5f6 100644
+--- a/public/locales/pt/ui.json
++++ b/public/locales/pt/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Em um celular, esta ferramenta precisa de 2 GB de memória (RAM) ou mais.",
+   "(corrected)": "(corrigido)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/ru/ui.json b/public/locales/ru/ui.json
+index b37108d..ae465ec 100644
+--- a/public/locales/ru/ui.json
++++ b/public/locales/ru/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "На телефоне этому инструменту нужно не менее 2 ГБ памяти (RAM).",
+   "(corrected)": "(исправлено)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} КБ)",
+diff --git a/public/locales/sk/ui.json b/public/locales/sk/ui.json
+index 2f6327e..0360c2e 100644
+--- a/public/locales/sk/ui.json
++++ b/public/locales/sk/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "V telefóne potrebuje tento nástroj aspoň 2 GB pamäte (RAM).",
+   "(corrected)": "(opravené)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/sv/ui.json b/public/locales/sv/ui.json
+index 6ea24cf..7a8f5fe 100644
+--- a/public/locales/sv/ui.json
++++ b/public/locales/sv/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "På en telefon behöver det här verktyget minst 2 GB minne (RAM).",
+   "(corrected)": "(korrigerad)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/tr/ui.json b/public/locales/tr/ui.json
+index 1c11eda..e2248cd 100644
+--- a/public/locales/tr/ui.json
++++ b/public/locales/tr/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Telefonda bu araç için en az 2 GB bellek (RAM) gerekir.",
+   "(corrected)": "(düzeltildi)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/uk/ui.json b/public/locales/uk/ui.json
+index ebd6ac1..49318c6 100644
+--- a/public/locales/uk/ui.json
++++ b/public/locales/uk/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "На телефоні цьому інструменту потрібно щонайменше 2 ГБ пам’яті (RAM).",
+   "(corrected)": "(виправлено)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/vi/ui.json b/public/locales/vi/ui.json
+index 429fa76..53c67af 100644
+--- a/public/locales/vi/ui.json
++++ b/public/locales/vi/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "Trên điện thoại, công cụ này cần bộ nhớ (RAM) từ 2 GB trở lên.",
+   "(corrected)": "(đã chỉnh)",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/public/locales/zh-TW/ui.json b/public/locales/zh-TW/ui.json
+index 7d7544d..5e8b1da 100644
+--- a/public/locales/zh-TW/ui.json
++++ b/public/locales/zh-TW/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "在手機上，此工具需要 2 GB 或更多記憶體（RAM）。",
+   "(corrected)": "（已修正）",
+   "({{size}})": "（{{size}}）",
+   "({{value}} KB)": "（{{value}} KB）",
+diff --git a/public/locales/zh/ui.json b/public/locales/zh/ui.json
+index 012391c..12a19ac 100644
+--- a/public/locales/zh/ui.json
++++ b/public/locales/zh/ui.json
+@@ -1,4 +1,5 @@
+ {
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": "在手机上，此工具需要 2 GB 或更多内存（RAM）。",
+   "(corrected)": "（已更正）",
+   "({{size}})": "({{size}})",
+   "({{value}} KB)": "({{value}} KB)",
+diff --git a/src/js/main.ts b/src/js/main.ts
+index 2c32183..d968dd3 100644
+--- a/src/js/main.ts
++++ b/src/js/main.ts
+@@ -33,6 +33,7 @@ import {
+   removeStoredItem,
+ } from './utils/safe-storage.js';
+ import { sanitizeTranslationHtml } from './utils/translation-html.js';
++import { showMemoryNote } from './utils/memory-note.js';
+ import type { ToolCategory } from '@/types';
+ 
+ const FAVORITE_STAR_PATHS = [
+@@ -83,6 +84,7 @@ const init = async () => {
+     `;
+     return;
+   }
++  showMemoryNote();
+ 
+   if (__SIMPLE_MODE__) {
+     const hideBrandingSections = () => {
+diff --git a/src/js/utils/memory-note.ts b/src/js/utils/memory-note.ts
+new file mode 100644
+index 0000000..70c5bc7
+--- /dev/null
++++ b/src/js/utils/memory-note.ts
+@@ -0,0 +1,44 @@
++import { trText } from '../i18n/i18n.js';
++import { getToolIdFromPath } from './disabled-tools.js';
++
++// Tools that always load PyMuPDF, which takes over 500 MB of memory before it
++// starts. On a phone with 1 GB, Android closes the page or the whole browser.
++const NEEDS_MORE_MEMORY = new Set([
++  'deskew-pdf',
++  'email-to-pdf',
++  'epub-to-pdf',
++  'extract-images',
++  'extract-tables',
++  'fb2-to-pdf',
++  'mobi-to-pdf',
++  'pdf-layers',
++  'pdf-to-csv',
++  'pdf-to-excel',
++  'pdf-to-markdown',
++  'pdf-to-svg',
++  'pdf-to-text',
++  'pdf-to-word',
++  'prepare-pdf-for-ai',
++  'psd-to-pdf',
++  'rasterize-pdf',
++  'txt-to-pdf',
++  'xps-to-pdf',
++]);
++
++/**
++ * Says under the tool's name that it needs a phone with 2 GB of memory. Browsers
++ * don't tell pages on plain HTTP how much memory there is, so every phone and
++ * tablet shows it. Computers don't.
++ */
++export function showMemoryNote(): void {
++  const subtitle = document.querySelector('#tool-uploader h1 + p');
++  if (!subtitle || !NEEDS_MORE_MEMORY.has(getToolIdFromPath() ?? '')) return;
++  const note = document.createElement('p');
++  note.id = 'memory-note';
++  note.className =
++    'hidden pointer-coarse:block mb-6 p-3 text-sm text-yellow-200 bg-yellow-900/30 border border-yellow-700 rounded-lg';
++  note.textContent = trText(
++    'On a phone, this tool needs 2 GB of memory (RAM) or more.'
++  );
++  subtitle.after(note);
++}
+diff --git a/translations/ui-source.json b/translations/ui-source.json
+index a8b2694..52053e4 100644
+--- a/translations/ui-source.json
++++ b/translations/ui-source.json
+@@ -5743,6 +5743,12 @@
+     ],
+     "fileCount": 1
+   },
++  "On a phone, this tool needs 2 GB of memory (RAM) or more.": {
++    "files": [
++      "utils/memory-note.ts"
++    ],
++    "fileCount": 1
++  },
+   "One PDF per page": {
+     "files": [
+       "logic/split-pdf-page.ts"
+-- 
+2.43.0
+
