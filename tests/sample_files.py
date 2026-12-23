@@ -4,8 +4,9 @@ import io
 from PIL import Image, ImageDraw, ImageFont
 
 
-def text_pdf(pages, form=False):
-    """A PDF with one line of text on each page, and a text field on the first when it's a form."""
+def text_pdf(pages, form=False, extra=""):
+    """A PDF with one line of text on each page, and a text field on the first when it's a form. extra: PDF drawing
+    instructions for every page."""
     count = len(pages)
     fields = "/AcroForm << /Fields [4 0 R] /NeedAppearances true /DA (/F1 14 Tf 0 g) /DR << /Font << /F1 3 0 R >> >> >>"
     objects = [
@@ -16,7 +17,7 @@ def text_pdf(pages, form=False):
         "/F 4 >>",
     ]
     for i, text in enumerate(pages):
-        content = f"BT /F1 24 Tf 72 700 Td ({text}) Tj ET"
+        content = f"BT /F1 24 Tf 72 700 Td ({text}) Tj ET {extra}"
         annotations = "/Annots [4 0 R]" if form and i == 0 else ""
         objects.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents {6 + 2 * i} 0 R "
                        f"/Resources << /Font << /F1 3 0 R >> >> {annotations} >>")
@@ -29,6 +30,17 @@ def text_pdf(pages, form=False):
     data += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
     data += b"".join(f"{offset:010} 00000 n \n".encode() for offset in offsets)
     return data + f"trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n".encode()
+
+
+def table_pdf(rows):
+    """A page with a ruled table."""
+    width, height, left, top = 150, 40, 72, 600
+    draw = []
+    for r, row in enumerate(rows):
+        for c, text in enumerate(row):
+            x, y = left + c * width, top - (r + 1) * height
+            draw.append(f"{x} {y} {width} {height} re S BT /F1 14 Tf {x + 8} {y + 14} Td ({text}) Tj ET")
+    return text_pdf(["Prices"], extra=" ".join(draw))
 
 
 def scan_pdf(text, font):

@@ -24,7 +24,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sample_files import picture_pdf, scan_pdf, text_pdf  # noqa: E402
+from sample_files import picture_pdf, scan_pdf, table_pdf, text_pdf  # noqa: E402
 from serve import Server  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -319,6 +319,15 @@ def pdf_to_word(browser):
     with zipfile.ZipFile(io.BytesIO(browser.press_process())) as document:
         words = document.read("word/document.xml").decode()
     assert "Alpha" in words and "Bravo" in words
+
+
+@test
+def pdf_to_excel(browser):
+    browser.tool("pdf-to-excel", ("prices.pdf", table_pdf([["Item", "Price"], ["Rice", "25"], ["Salt", "4"]])))
+    browser.page.locator("#process-btn").wait_for()
+    with zipfile.ZipFile(io.BytesIO(browser.press_process())) as book:
+        cells = "".join(book.read(name).decode() for name in book.namelist() if name.endswith(".xml"))
+    assert "Rice" in cells and "Price" in cells
 
 
 @test
