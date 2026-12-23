@@ -83,6 +83,30 @@ The browser tests use nginx and our settings for it, on plain HTTP at a name tha
 reach the internet. GitHub runs them on every pull request, in the newest Chromium and in Chrome 138. They don't replace
 trying it on a real box, and on a real phone with little memory.
 
+### On a phone with little memory
+
+The **Phone** workflow tries 14 tools on an emulated phone like a Tecno Pop 3, with 1 GB of memory, Android 8.1, and
+Chromium 138, and some of them again with 2 GB. Each tool gets 3 pages of text, 50 pages (about 5 MB), and 12 photos
+(about 22 MB), or scans of 1 and 5 pages. To run it, go to **Actions**, then **Phone**, then **Run workflow**. It takes
+about 20 minutes, and the table is on the run's page.
+
+It installs Google's Android emulator on GitHub's computer, which accepts the
+[Android SDK license](https://developer.android.com/studio/terms). It shows which tools run out of memory, not how fast
+they are: the emulator uses the computer's processor, which is many times faster than a cheap phone's.
+
+Chrome asks two things on the way, and the test answers them as people have to:
+
+- **"File can't be downloaded securely":** for each PDF, on plain HTTP. **Keep** saves it.
+- **"Show original content?":** on phones with 1 GB, when a page uses more than about 140 MB. **Show** starts the tool
+  again.
+
+To check the test itself in Chrome on a computer:
+
+```sh
+pip install websocket-client "pypdf[crypto]" pillow
+python3 tests/phone.py dist/bentopdf-offline-box-*/ --computer /path/to/chrome
+```
+
 ## License
 
 [AGPL-3.0](LICENSE), like BentoPDF. The parts that BentoPDF loads have licenses of their own, listed in `extras.json`
