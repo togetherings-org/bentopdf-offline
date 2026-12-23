@@ -1,3 +1,8 @@
+/* The same as BentoPDF's pages, which fade into each other. Without it here, leaving one for this page is an error. */
+@view-transition {
+  navigation: auto;
+}
+
 :root {
   color-scheme: light dark;
 }
