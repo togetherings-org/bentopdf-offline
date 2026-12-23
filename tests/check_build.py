@@ -36,7 +36,7 @@ NAMES = re.compile(
     r"localhost|github\.com|github\.io|chevrotain\.io|langium\.org|rolldown\.rs|reactjs\.org|konvajs\.org|"
     r"tailwindcss\.com|i18next\.com|locize\.com|opencollective\.com|emscripten\.org|wikipedia\.org|coherentpdf\.com|"
     r"bentopdf\.com|langedge\.jp|pdf-lib\.js\.org|npmjs\.com|pyodide\.org|python\.org|sheetjs\.com|"
-    r"oasis-open\.org|sodipodi\.sourceforge\.net|inkscape\.org|gnu\.org|unicode\.org|readthedocs\.io|"
+    r"oasis-open\.org|openoffice\.org|purl\.oclc\.org|sodipodi\.sourceforge\.net|inkscape\.org|gnu\.org|unicode\.org|readthedocs\.io|"
     r"stackoverflow\.com|developer\.mozilla\.org|bugzilla\.mozilla\.org|ietf\.org|npms\.io)$")
 
 
