@@ -1,4 +1,4 @@
-# When an issue changes: build the roadmap page (faya.togetherings.org/plans/) again. The steps live in
+# When an issue changes: build the roadmap page (faya.games/plans/) again. The steps live in
 # togetherings-org/plans (.github/workflows/track-issues.yml), so changing them there changes them everywhere.
 name: Plans
 
