@@ -4,6 +4,8 @@ A build of [BentoPDF](https://github.com/alam00000/bentopdf) that works with no 
 [Faya Spot](https://github.com/togetherings-org/faya-spot) and other servers on a local network. People merge, split,
 edit, sign, and fill in PDFs in their own browser, and their files never leave their device.
 
+[Download](https://github.com/togetherings-org/bentopdf-offline/releases) · [What's next](https://faya.games/plans/#bentopdf-offline)
+
 **This is Togetherings' own build, not the official app.** BentoPDF is made by
 [alam00000 and contributors](https://github.com/alam00000/bentopdf). Problems with this build belong
 [here](https://github.com/togetherings-org/bentopdf-offline/issues), not with them.
@@ -118,3 +120,7 @@ and on the build's Source code and licenses page.
 
 The icon is BentoPDF's logo, by alam00000 and contributors, under the same license. The logo is unchanged: we only put it on a
 rounded square in place of its circle.
+
+---
+
+Modified by [Togetherings](https://github.com/togetherings-org) for [Faya Spot](https://github.com/togetherings-org/faya-spot).
