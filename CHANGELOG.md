@@ -16,3 +16,5 @@ The first build: BentoPDF 2.8.12 for Faya Spot, at `/bentopdf/` (togetherings-or
 - A page with the source code and licenses, to download from the box.
 - An icon for this repository: BentoPDF's own logo, unchanged, on a rounded square.
 - A test of the main tools on an emulated phone with little memory and Android 8.1, run by hand.
+- The README and the notes no longer plan an Android app of our own, since existing apps work better
+  (togetherings-org/plans#66).

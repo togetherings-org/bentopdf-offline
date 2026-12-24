@@ -10,8 +10,9 @@
   (its `.env.example`, `vite.config.ts`, and `disabledTools`). To change a patch: in `work/bentopdf-<version>`, check out
   the commit in `bentopdf.json`, `git am ../../patches/*.patch`, change it, then
   `git format-patch --zero-commit --no-stat -N -o ../../patches <commit>`.
-- **One build for each way of using it,** in `builds/`. The box's build is for plain HTTP. An Android app and a computer
-  download (later) run on the device at a secure address, so they can keep tools that the box can't.
+- **One build for each way of using it,** in `builds/`. The box's build is for plain HTTP. A computer download (later)
+  runs on the computer at a secure address, so it can keep tools that the box can't. No Android app of our own:
+  existing apps work better (plans#66).
 - **Turn off a tool only if it can't work,** and say why in the README.
 - BentoPDF's npm packages are installed from its lock file with `npm ci --ignore-scripts`. Keep it that way.
 - It must stay clear that this isn't the official app: in the footer, on the source page, and in the README. AGPL-3.0 asks
