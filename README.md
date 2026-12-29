@@ -10,7 +10,7 @@ edit, sign, and fill in PDFs in their own browser, and their files never leave t
 [alam00000 and contributors](https://github.com/alam00000/bentopdf). Problems with this build belong
 [here](https://github.com/togetherings-org/bentopdf-offline/issues), not with them.
 
-The plan is in [plans#66](https://github.com/togetherings-org/plans/issues/66). A download for computers may come
+The plan is in [#9](https://github.com/togetherings-org/bentopdf-offline/issues/9). A download for computers may come
 later, from this repository too.
 
 ## What's different from BentoPDF

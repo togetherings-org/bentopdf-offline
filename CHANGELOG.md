@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The README and the notes link to the plan in its new place, #9.
+
 ## 0.1.0
 
 The first build: BentoPDF 2.8.12 for Faya Spot, at `/bentopdf/` (togetherings-org/plans#66).
