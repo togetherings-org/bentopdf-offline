@@ -1,7 +1,7 @@
 # Notes for working on this repository
 
 - This makes our offline build of BentoPDF (README.md says how it fits together). It isn't a fork: BentoPDF's code stays
-  out of this repository, except in `patches/`. The plan and what's decided are in togetherings-org/plans#66. Keep that
+  out of this repository, except in `patches/`. The plan and what's decided are in #9. Keep that
   issue up to date as work here starts and finishes.
 - **Nothing may load from the internet.** What BentoPDF loads goes in `extras.json`, with a checksum, and
   `nginx/bentopdf.conf` has browsers refuse other addresses. If `tests/check_build.py` finds a new address, find out what
@@ -12,7 +12,7 @@
   `git format-patch --zero-commit --no-stat -N -o ../../patches <commit>`.
 - **One build for each way of using it,** in `builds/`. The box's build is for plain HTTP. A computer download (later)
   runs on the computer at a secure address, so it can keep tools that the box can't. No Android app of our own:
-  existing apps work better (plans#66).
+  existing apps work better (#9).
 - **Turn off a tool only if it can't work,** and say why in the README.
 - BentoPDF's npm packages are installed from its lock file with `npm ci --ignore-scripts`. Keep it that way.
 - It must stay clear that this isn't the official app: in the footer, on the source page, and in the README. AGPL-3.0 asks
